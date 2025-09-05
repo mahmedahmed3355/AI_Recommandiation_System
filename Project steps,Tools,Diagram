@@ -1,0 +1,51 @@
+Grafana Cloud
+MiniKube  MiniKube is a tool that runs a single-node Kubernetes cluster locally. Find the Linux x86-64 binary download commands from the official MiniKube website. Docker must be installed first, as MiniKube relies on it.
+K8
+Chroma
+Huging Face
+langchain
+GCP
+Docker
+==>Tech Stack
+Groq==>LLM
+HuggingFace==> Embedding model
+langchain==>Generative AI frame Work
+MiniKube==> Making k8 cluster where you can deploy your app
+streamlite==> UI frontend
+Docker==> Containirazition
+grafna Cloud==> Monitior K8 cluster
+Chroma DB==>local vector store for storing embeddings
+Kubectl==> CMD to interact with k8
+Project Strcture
+    app
+        __init__.py
+        app.py
+    Chroma_db
+        chroma.sqlitr3
+    config
+        __init__.py
+        config.py
+    data
+        anime_updated.csv
+    pipeline
+        __init__.py
+        build_pipeline.py   responsible for setting up the initial data and the vector store.
+        pipeline.py     (DataLoader, VectorStore, Recommender, Config, Logger
+    src
+        __init__.py
+        data_loader     Preprocessing steps==>get the data clean up making standard text for all (name+story+type)
+        prompet_template
+        recommander     (CSV → VectorStore → Retriever) مع LLM
+        vectore_store   ==>embedding and store in vd
+    utils
+        __init__
+        custom_ecxception
+        logger
+    .gitignore
+    dockerfile
+    llmops-k8.yaml   created to manage the application's deployment on a Kubernetes cluster. The file combines both a Deployment and a Service
+                         definition.
+    requirements
+    setup.py
+
+
